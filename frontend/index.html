@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classroom Energy Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Smart Classroom</h1>
+                    <p>Energy Management System</p>
+                </div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-icon" style="background: #4e54c8;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-label">Students Present</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon" style="background: #ff6b6b;">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalPower">0W</div>
+                        <div class="stat-label">Power Usage</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon" style="background: #1dd1a1;">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="savings">$0.00</div>
+                        <div class="stat-label">Today's Savings</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - Controls -->
+            <div class="control-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-sliders-h"></i>
+                        <h2>Classroom Controls</h2>
+                    </div>
+                    
+                    <!-- Student Management -->
+                    <div class="control-section">
+                        <div class="section-header">
+                            <i class="fas fa-user-graduate"></i>
+                            <h3>Student Management</h3>
+                        </div>
+                        <div class="student-controls">
+                            <div class="student-counter">
+                                <div class="counter-label">Current Students:</div>
+                                <div class="counter-value" id="studentCount">0</div>
+                                <div class="counter-max">/ 30</div>
+                            </div>
+                            
+                            <div class="student-slider-container">
+                                <input type="range" id="studentSlider" min="0" max="30" value="0" class="slider">
+                                <div class="slider-labels">
+                                    <span>0</span>
+                                    <span>10</span>
+                                    <span>20</span>
+                                    <span>30</span>
+                                </div>
+                            </div>
+                            
+                            <div class="student-buttons">
+                                <button id="addStudent" class="btn btn-success">
+                                    <i class="fas fa-user-plus"></i> Add Student
+                                </button>
+                                <button id="removeStudent" class="btn btn-danger">
+                                    <i class="fas fa-user-minus"></i> Remove Student
+                                </button>
+                                <button id="clearAll" class="btn btn-warning">
+                                    <i class="fas fa-trash"></i> Clear All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Automation Rules -->
+                    <div class="control-section">
+                        <div class="section-header">
+                            <i class="fas fa-robot"></i>
+                            <h3>Automation Rules</h3>
+                        </div>
+                        <div class="rules-container">
+                            <div class="rule-card" id="lightRule">
+                                <div class="rule-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div class="rule-content">
+                                    <div class="rule-title">Lights</div>
+                                    <div class="rule-desc">Turns ON with 1+ students</div>
+                                </div>
+                                <div class="rule-status active">Active</div>
+                            </div>
+                            <div class="rule-card" id="fanRule">
+                                <div class="rule-icon">
+                                    <i class="fas fa-fan"></i>
+                                </div>
+                                <div class="rule-content">
+                                    <div class="rule-title">Fans</div>
+                                    <div class="rule-desc">Turns ON with 2+ students</div>
+                                </div>
+                                <div class="rule-status active">Active</div>
+                            </div>
+                            <div class="rule-card" id="acRule">
+                                <div class="rule-icon">
+                                    <i class="fas fa-snowflake"></i>
+                                </div>
+                                <div class="rule-content">
+                                    <div class="rule-title">Air Conditioner</div>
+                                    <div class="rule-desc">Turns ON with 5+ students</div>
+                                </div>
+                                <div class="rule-status active">Active</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manual Controls -->
+                    <div class="control-section">
+                        <div class="section-header">
+                            <i class="fas fa-user-cog"></i>
+                            <h3>Manual Control</h3>
+                        </div>
+                        <div class="manual-controls">
+                            <div class="toggle-item">
+                                <div class="toggle-label">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Main Lights</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggleLights">
+                                    <span class="slider-toggle"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-label">
+                                    <i class="fas fa-fan"></i>
+                                    <span>Ceiling Fans</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggleFans">
+                                    <span class="slider-toggle"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-label">
+                                    <i class="fas fa-snowflake"></i>
+                                    <span>Air Conditioner</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggleAC">
+                                    <span class="slider-toggle"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel - Classroom Visualization -->
+            <div class="classroom-panel">
+                <div class="card classroom-container">
+                    <div class="card-header">
+                        <i class="fas fa-school"></i>
+                        <h2>Classroom View</h2>
+                    </div>
+                    
+                    <!-- Classroom Visualization -->
+                    <div class="classroom-visual">
+                        <!-- Classroom background -->
+                        <div class="classroom">
+                            <!-- Blackboard -->
+                            <div class="blackboard">
+                                <div class="board-content">
+                                    <div class="board-text">Smart Classroom</div>
+                                    <div class="board-details">
+                                        <span>Students: <strong id="boardStudents">0</strong></span>
+                                        <span>Mode: <strong id="boardMode">Auto</strong></span>
+                                    </div>
+                                </div>
+                                <div class="chalk-tray"></div>
+                            </div>
+                            
+                            <!-- Windows -->
+                            <div class="window left-window">
+                                <div class="window-frame">
+                                    <div class="window-pane"></div>
+                                    <div class="window-pane"></div>
+                                </div>
+                            </div>
+                            <div class="window right-window">
+                                <div class="window-frame">
+                                    <div class="window-pane"></div>
+                                    <div class="window-pane"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Ceiling Elements -->
+                            <div class="ceiling">
+                                <!-- Lights -->
+                                <div class="light-fixture left-light" id="light1">
+                                    <div class="light-chain"></div>
+                                    <div class="light-bulb">
+                                        <div class="bulb"></div>
+                                        <div class="light-glow"></div>
+                                    </div>
+                                </div>
+                                <div class="light-fixture right-light" id="light2">
+                                    <div class="light-chain"></div>
+                                    <div class="light-bulb">
+                                        <div class="bulb"></div>
+                                        <div class="light-glow"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Fans -->
+                                <div class="fan left-fan" id="fan1">
+                                    <div class="fan-base"></div>
+                                    <div class="fan-blades">
+                                        <div class="blade"></div>
+                                        <div class="blade"></div>
+                                        <div class="blade"></div>
+                                    </div>
+                                </div>
+                                <div class="fan right-fan" id="fan2">
+                                    <div class="fan-base"></div>
+                                    <div class="fan-blades">
+                                        <div class="blade"></div>
+                                        <div class="blade"></div>
+                                        <div class="blade"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- AC Unit -->
+                            <div class="ac-unit" id="acUnit">
+                                <div class="ac-body">
+                                    <div class="ac-vent"></div>
+                                    <div class="ac-vent"></div>
+                                    <div class="ac-display">
+                                        <span>AC</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Teacher's Area -->
+                            <div class="teachers-area">
+                                <div class="teachers-desk">
+                                    <div class="desk"></div>
+                                    <div class="chair"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Student Desks Area -->
+                            <div class="desks-area" id="desksArea">
+                                <!-- Student desks will be dynamically added here -->
+                                <div class="empty-classroom" id="emptyMessage">
+                                    <i class="fas fa-user-graduate"></i>
+                                    <p>Classroom is empty</p>
+                                    <small>Add students to start automation</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Status Indicators -->
+                            <div class="appliance-indicators">
+                                <div class="indicator" id="lightIndicator">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>OFF</span>
+                                </div>
+                                <div class="indicator" id="fanIndicator">
+                                    <i class="fas fa-fan"></i>
+                                    <span>OFF</span>
+                                </div>
+                                <div class="indicator" id="acIndicator">
+                                    <i class="fas fa-snowflake"></i>
+                                    <span>OFF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Classroom Status -->
+                    <div class="classroom-status">
+                        <div class="status-item">
+                            <span class="status-label">Room Capacity:</span>
+                            <span class="status-value">30 Students</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Energy Mode:</span>
+                            <span class="status-value" id="energyMode">Auto</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Last Update:</span>
+                            <span class="status-value" id="lastUpdate">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Status & Analytics -->
+            <div class="status-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h2>Analytics & Status</h2>
+                    </div>
+                    
+                    <!-- Appliance Status -->
+                    <div class="status-section">
+                        <div class="section-header">
+                            <i class="fas fa-plug"></i>
+                            <h3>Appliance Status</h3>
+                        </div>
+                        <div class="appliance-cards">
+                            <div class="appliance-card" id="lightStatus">
+                                <div class="appliance-icon">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div class="appliance-info">
+                                    <div class="appliance-name">Main Lights</div>
+                                    <div class="appliance-state">OFF</div>
+                                </div>
+                                <div class="appliance-stats">
+                                    <div class="power">200W</div>
+                                    <div class="threshold">≥1 Student</div>
+                                </div>
+                            </div>
+                            <div class="appliance-card" id="fanStatus">
+                                <div class="appliance-icon">
+                                    <i class="fas fa-fan"></i>
+                                </div>
+                                <div class="appliance-info">
+                                    <div class="appliance-name">Ceiling Fans</div>
+                                    <div class="appliance-state">OFF</div>
+                                </div>
+                                <div class="appliance-stats">
+                                    <div class="power">150W</div>
+                                    <div class="threshold">≥2 Students</div>
+                                </div>
+                            </div>
+                            <div class="appliance-card" id="acStatus">
+                                <div class="appliance-icon">
+                                    <i class="fas fa-snowflake"></i>
+                                </div>
+                                <div class="appliance-info">
+                                    <div class="appliance-name">Air Conditioner</div>
+                                    <div class="appliance-state">OFF</div>
+                                </div>
+                                <div class="appliance-stats">
+                                    <div class="power">1500W</div>
+                                    <div class="threshold">≥5 Students</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Energy Statistics -->
+                    <div class="status-section">
+                        <div class="section-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Energy Statistics</h3>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card energy-card">
+                                <div class="stat-header">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-bolt"></i>
+                                    </div>
+                                    <div class="stat-title">Power Consumption</div>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="currentPower">0 W</div>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" id="powerProgress"></div>
+                                        </div>
+                                        <div class="progress-label">0% of capacity</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card savings-card">
+                                <div class="stat-header">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-coins"></i>
+                                    </div>
+                                    <div class="stat-title">Energy Savings</div>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="energySaved">0.0 kWh</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>Estimated 25% savings</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- CO2 Savings -->
+                        <div class="co2-card">
+                            <div class="co2-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="co2-content">
+                                <div class="co2-title">Environmental Impact</div>
+                                <div class="co2-value" id="co2Saved">0.0 kg CO₂ Reduced</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Log -->
+                    <div class="status-section">
+                        <div class="section-header">
+                            <i class="fas fa-history"></i>
+                            <h3>Activity Log</h3>
+                        </div>
+                        <div class="activity-log" id="logContainer">
+                            <div class="log-entry">
+                                <div class="log-time">12:00:00</div>
+                                <div class="log-message">System initialized. Welcome to Smart Classroom!</div>
+                            </div>
+                        </div>
+                        <div class="log-controls">
+                            <button id="clearLog" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-trash"></i> Clear Log
+                            </button>
+                            <button id="autoMode" class="btn btn-primary btn-sm">
+                                <i class="fas fa-robot"></i> Auto Mode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Smart Classroom Energy Management System - v1.0</p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-stat">
+                        <i class="fas fa-clock"></i>
+                        <span>Uptime: <span id="uptime">00:00:00</span></span>
+                    </div>
+                    <div class="footer-stat">
+                        <i class="fas fa-microchip"></i>
+                        <span>Students: <span id="footerStudents">0</span>/30</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
