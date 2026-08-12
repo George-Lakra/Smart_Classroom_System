@@ -1,4 +1,4 @@
-⚡ Smart Classroom Energy Management System
+⚡ IntelliClass Energy Management Platform
 
 A smart system to monitor and control classroom energy usage efficiently, reducing electricity waste through centralized management.
 
@@ -17,7 +17,7 @@ Tools: IntelliJ IDEA, Git, GitHub
 
 📁 Project Structure
 
-Smart_Classroom_Energy_Management_System/
+IntelliClass_Energy_Management_Platform/
 ├── backend/
 ├── frontend/
 ├── database/
@@ -26,7 +26,7 @@ Smart_Classroom_Energy_Management_System/
 ⚙️ Setup Instructions
 1️⃣ Clone Repository
 
-git clone https://github.com/George-Lakra/Smart_Classroom_System.git
+git clone https://github.com/George-Lakra/IntelliClass-Energy-Management-Platform.git
 
 2️⃣ Create Database (PostgreSQL)
 
